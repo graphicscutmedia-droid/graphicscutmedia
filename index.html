@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphicsCut.Media | Premium Video Editing & Design Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Colors (Deep Teal & Neon Cyan Theme) --- */
+        :root {
+            --bg-color: #060d13;       
+            --secondary-bg: #0f1c26;   
+            --accent-neon: #00f3ff;     
+            --accent-purple: #1a62ff;   
+            --text-color: #f1f5f9;      
+            --text-muted: #94a3b8;      
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-top: 80px; 
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(6, 13, 19, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--accent-neon), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-neon);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #0f1c26 0%, #060d13 80%);
+            overflow: hidden;
+        }
+
+        .hero-bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15; 
+            z-index: 1;
+            transition: background-image 1.5s ease-in-out;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--accent-neon);
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-neon), var(--accent-purple));
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 243, 255, 0.4);
+        }
+
+        /* --- Sections General --- */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-neon);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* --- Services Section --- */
+        .services {
+            padding: 100px 8%;
+            background-color: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(6, 13, 19, 0.6);
+            color: var(--text-color);
+            border: 2px solid rgba(0, 243, 255, 0.1);
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn i { font-size: 1.2rem; color: var(--text-muted); }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: linear-gradient(45deg, var(--accent-neon), var(--accent-purple));
+            color: #000;
+            border-color: transparent;
+            box-shadow: 0 5px 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .tab-btn:hover i, .tab-btn.active i { color: #000; }
+
+        .services-content {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .services-content.active { display: grid; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-sub-card {
+            background: rgba(6, 13, 19, 0.8);
+            padding: 30px 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .service-sub-card:hover {
+            border-color: var(--accent-neon);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.05);
+        }
+
+        .service-sub-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-sub-card h3 i { color: var(--accent-neon); font-size: 1.1rem; }
+        .service-sub-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+        /* --- Portfolio Section --- */
+        .portfolio {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .portfolio-item {
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-neon);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.1);
+        }
+
+        .portfolio-thumb {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .portfolio-thumb::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(6, 13, 19, 0.5);
+            transition: 0.3s;
+        }
+
+        .play-btn {
+            position: relative;
+            z-index: 2;
+            font-size: 3rem;
+            color: var(--accent-neon);
+            cursor: pointer;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
+            transition: 0.3s;
+        }
+
+        .portfolio-info { padding: 20px; text-align: left; }
+        .portfolio-info h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .portfolio-info p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- Contact Section --- */
+        .contact {
+            padding: 100px 8%;
+            background-color: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-box {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 12px;
+            transition: 0.3s;
+            text-decoration: none;
+            color: var(--text-color);
+            display: block;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .contact-box:hover {
+            transform: scale(1.05);
+            border-color: rgba(0, 243, 255, 0.2);
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.05), rgba(26, 98, 255, 0.05));
+        }
+
+        .contact-box i { font-size: 2.5rem; margin-bottom: 15px; }
+        .fa-whatsapp { color: #25d366; }
+        .fa-envelope { color: #00f3ff; } 
+        .fa-instagram { color: #e1306c; }
+        .fa-google { color: #4285f4; }
+        .contact-box h4 { margin-bottom: 10px; font-size: 1.2rem; }
+
+        /* --- Interactive Contact/Booking Form Section --- */
+        .booking-section {
+            padding: 100px 8%;
+            background: radial-gradient(circle at top, #0f1c26 0%, #060d13 100%);
+            text-align: center;
+        }
+
+        .form-container {
+            max-width: 650px;
+            margin: 40px auto 0 auto;
+            background: rgba(15, 28, 38, 0.6);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--accent-neon);
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: #060d13;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--accent-neon), var(--accent-purple));
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 243, 255, 0.35);
+        }
+
+        .form-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .form-message.success {
+            display: block;
+            background: rgba(37, 211, 102, 0.15);
+            color: #25d366;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+        }
+        .form-message.error {
+            display: block;
+            background: rgba(255, 76, 76, 0.15);
+            color: #ff4c4c;
+            border: 1px solid rgba(255, 76, 76, 0.3);
+        }
+
+        /* --- About Us Section --- */
+        .about {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 40px auto 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        /* --- Reviews Section --- */
+        .reviews {
+            padding: 100px 8%;
+            background-color: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .google-reviews-panel {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(66, 133, 244, 0.2);
+            text-align: left;
+        }
+
+        .google-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 15px;
+        }
+
+        .google-header h4 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .google-header a { color: var(--accent-neon); text-decoration: none; font-size: 0.85rem; border: 1px solid rgba(0, 243, 255, 0.3); padding: 4px 10px; border-radius: 20px; transition: 0.3s; }
+        .google-header a:hover { background: var(--accent-neon); color: #000; }
+        .rating-stars { color: #ffbc00; font-size: 1.1rem; margin-top: 4px; display: block;}
+
+        .review-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+        .review-item:last-child { border: none; margin-bottom: 0; padding-bottom: 0; }
+        .reviewer-info { font-weight: 600; font-size: 0.95rem; margin-bottom: 5px; color: var(--accent-neon); display: flex; align-items: center; gap: 8px;}
+        .reviewer-info span { font-size: 0.75rem; color: var(--text-muted); font-weight: 400;}
+        .review-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
+        /* Instagram Dashboard Style */
+        .instagram-dashboard {
+            background: linear-gradient(135deg, #12071f, #060d13);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(225, 48, 108, 0.2);
+            text-align: left;
+        }
+
+        .insta-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .insta-header i { font-size: 2.2rem; color: #e1306c; }
+        .insta-header h4 { font-size: 1.2rem; }
+        .insta-header p { font-size: 0.85rem; color: var(--text-muted); }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .dash-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            text-align: center;
+        }
+
+        .dash-card h5 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; }
+        .dash-card p { font-size: 1.6rem; font-weight: 700; color: #fff; }
+        .dash-card span { font-size: 0.8rem; color: #25d366; font-weight: 600; }
+
+        /* --- Visitor Counter Style --- */
+        .visitor-counter-wrapper {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(6, 13, 19, 0.6);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .visitor-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .counter-digit-box {
+            background: #000;
+            color: var(--accent-neon);
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 2px;
+            box-shadow: inset 0 0 8px rgba(0, 243, 255, 0.4), 0 0 10px rgba(0, 243, 255, 0.2);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #03070a;
+            padding: 40px 20px 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(0, 243, 255, 0.05);
+        }
+
+        /* --- Responsive Style --- */
+        @media (max-width: 992px) {
+            header { padding: 20px 4%; }
+            .menu-toggle { display: block; }
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(6, 13, 19, 0.98);
+                border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+                padding: 20px 0;
+            }
+            nav.open { display: flex; }
+            nav a { margin: 15px 0; text-align: center; font-size: 1.1rem; }
+            .hero h1 { font-size: 2.8rem; }
+            .tab-btn { width: 100%; justify-content: center; }
+            .form-container { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">GraphicsCut.Media</div>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+            <a href="#book-call">Start Project</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg-slide" id="heroBg"></div>
+        <div class="hero-content">
+            <h1>We Cut Chaos Into <span>Creative Visuals</span></h1>
+            <p>Premium Video Editing, Motion Graphics & Graphic Design Services tailormade for creators, brands, and businesses.</p>
+            <div class="cta-buttons">
+                <a href="#book-call" class="btn btn-primary"><i class="fas fa-calendar-alt"></i> Start Your Project</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2 class="section-title">Our Expert Services</h2>
+        <p class="section-subtitle">Click on a category to explore our specialized services</p>
+        
+        <div class="tab-container">
+            <button class="tab-btn active" data-target="video-editing">
+                <i class="fas fa-video"></i> Video Editing
+            </button>
+            <button class="tab-btn" data-target="motion-graphics">
+                <i class="fas fa-film"></i> Motion Graphics
+            </button>
+            <button class="tab-btn" data-target="graphic-design">
+                <i class="fas fa-paint-brush"></i> Graphic Designing
+            </button>
+        </div>
+
+        <div id="video-editing" class="services-content active">
+            <div class="service-sub-card">
+                <h3><i class="fas fa-bolt"></i> Reels & Instagram</h3>
+                <p>Fast-paced, high-retention vertical videos optimized for Instagram algorithms to get maximum reach.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fab fa-youtube"></i> YouTube Editing</h3>
+                <p>Engaging long-form editing with seamless storytelling, sound effects, and viewer retention tactics.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-camera-retro"></i> Vlog Editing</h3>
+                <p>Polishing your travel or daily vlogs into smooth, entertaining, cinematic experiences.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-heart"></i> Wedding Cinematic</h3>
+                <p>Capturing emotions beautifully with professional color grading, transitions, and cinematic sound design.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-star"></i> Event Highlights</h3>
+                <p>High-energy and captivating aftermovies or summary edits for corporate events, parties, and festivals.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-home"></i> Real Estate</h3>
+                <p>Luxurious and professional walkthrough edits that showcase properties beautifully to attract premium buyers.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-ad"></i> Advertisements</h3>
+                <p>Conversion-focused promo videos and commercial ads tailored perfectly for your products or services.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-layer-group"></i> Green Screen</h3>
+                <p>Flawless chroma keying, background removal, and advanced composition to take your videos anywhere.</p>
+            </div>
+        </div>
+
+        <div id="motion-graphics" class="services-content">
+            <div class="service-sub-card">
+                <h3><i class="fas fa-running"></i> Advanced Motion</h3>
+                <p>Bringing static elements to life with premium keyframe animations for titles, dynamic call-outs, and lower thirds.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-shapes"></i> 2D Animation</h3>
+                <p>Creative and professional 2D vector animation to explain concepts, tell stories, or boost presentations.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-magic"></i> Logo Animation</h3>
+                <p>Giving your brand an identity with smooth, stunning, and unforgettable custom logo intro/outro animations.</p>
+            </div>
+        </div>
+
+        <div id="graphic-design" class="services-content">
+            <div class="service-sub-card">
+                <h3><i class="fas fa-crown"></i> Branding Design</h3>
+                <p>Creating complete brand visual identity guidelines including layouts, color palettes, and corporate designs.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-hashtag"></i> Social Media</h3>
+                <p>High-converting, aesthetically striking posts, carousels, banners, and grid layouts for all social media handles.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-print"></i> Print Design</h3>
+                <p>Print-ready professional designs for business cards, flyers, brochures, banners, and merchandise packaging.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-laptop"></i> Digital Design</h3>
+                <p>Modern graphics tailored specifically for digital platforms, website elements, presentation decks, and app layouts.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-sliders-h"></i> Photo Editing</h3>
+                <p>High-end retouching, professional color manipulation, background changes, and flawless photo manipulations.</p>
+            </div>
+            <div class="service-sub-card">
+                <h3><i class="fas fa-chart-line"></i> Marketing Design</h3>
+                <p>Visually persuasive designs for ad campaigns, marketing posters, event promotions, and promotional templates.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Our Featured Work</h2>
+        <p class="section-subtitle">Take a look at some of our recent creations</p>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-thumb" style="background-image: url('https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=600&auto=format&fit=crop');">
+                    <div class="play-btn"><i class="fas fa-play-circle"></i></div>
+                </div>
+                <div class="portfolio-info">
+                    <h4>Instagram Reel Edit</h4>
+                    <p>Dynamic Cuts & Trending Effects</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-thumb" style="background-image: url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=600&auto=format&fit=crop');">
+                    <div class="play-btn"><i class="fas fa-play-circle"></i></div>
+                </div>
+                <div class="portfolio-info">
+                    <h4>Cinematic Vlog</h4>
+                    <p>Color Grading & Sound Design</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-thumb" style="background-image: url('https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=600&auto=format&fit=crop');">
+                    <div class="play-btn"><i class="fas fa-play-circle"></i></div>
+                </div>
+                <div class="portfolio-info">
+                    <h4>Brand Identity & Motion</h4>
+                    <p>Premium Concept Showcase</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Connect With Us</h2>
+        <p class="section-subtitle">Let's collaborate on your next big project!</p>
+        
+        <div class="contact-container">
+            <a href="https://wa.me/919875034767?text=Hi%20GraphicsCut.Media,%20I%20am%20interested%20in%20your%20services!" target="_blank" class="contact-box">
+                <i class="fab fa-whatsapp"></i>
+                <h4>WhatsApp</h4>
+                <p>+91 98750 34767</p>
+            </a>
+            <a href="mailto:graphicscut.media@gmail.com" class="contact-box">
+                <i class="far fa-envelope"></i>
+                <h4>Email Us</h4>
+                <p>graphicscut.media@gmail.com</p>
+            </a>
+            <a href="https://www.instagram.com/GraphicsCut.Media" target="_blank" class="contact-box">
+                <i class="fab fa-instagram"></i>
+                <h4>Instagram</h4>
+                <p>@GraphicsCut.Media</p>
+            </a>
+            <a href="https://www.google.com/search?q=graphicscut.media" target="_blank" class="contact-box">
+                <i class="fab fa-google"></i>
+                <h4>Google Business</h4>
+                <p>View Our Profile</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="booking-section" id="book-call">
+        <h2 class="section-title">Start Your Project</h2>
+        <p class="section-subtitle">Fill out the details below to discuss your project with us</p>
+        
+        <div class="form-container">
+            <form id="projectForm">
+                <div class="form-group">
+                    <label for="clientName"><i class="fas fa-user"></i> Full Name *</label>
+                    <input type="text" id="clientName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone"><i class="fas fa-phone-alt"></i> Contact Number *</label>
+                    <input type="tel" id="clientPhone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" title="Please enter exactly 10 digits number without spaces or letters" required>
+                </div>
+                <div class="form-group">
+                    <label for="requiredService"><i class="fas fa-cog"></i> Select or Type Required Service *</label>
+                    <input type="text" id="requiredService" list="servicesList" placeholder="Select service or type your own..." required>
+                    <datalist id="servicesList">
+                        <option value="Instagram Reels / Shorts Editing">
+                        <option value="YouTube Video Editing">
+                        <option value="Cinematic Vlog / Travel Video">
+                        <option value="Wedding Highlights / Teaser">
+                        <option value="Logo Animation / Intros">
+                        <option value="Motion Graphics Design">
+                        <option value="Branding & Logo Design">
+                        <option value="Social Media Graphics Banner">
+                        <option value="Photo Retouching / Manipulation">
+                        <option value="Commercial Product Advertisement">
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label for="projectBudget"><i class="fas fa-wallet"></i> Estimated Budget *</label>
+                    <input type="text" id="projectBudget" placeholder="Enter your estimated budget (e.g. ₹10,000)" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientMessage"><i class="fas fa-comment-alt"></i> Project Description / Requirements</label>
+                    <textarea id="clientMessage" placeholder="Tell us more about your ideas, video references or design guidelines..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText"><i class="fas fa-paper-plane"></i> Submit & Book Project</span>
+                </button>
+                
+                <div id="formStatus" class="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <p>Welcome to <strong>GraphicsCut.Media</strong>. We are a team of passionate video editors, motion artists, and graphic designers dedicated to elevating your brand's digital presence. We turn raw concepts into high-converting, visually stunning masterpieces that capture retention and drive results. <strong>Owner Naitik Bavadiya</strong>.</p>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <h2 class="section-title">Performance & Reviews</h2>
+        <p class="section-subtitle">Our verified client feedback and digital presence stats</p>
+        
+        <div class="reviews-container">
+            <div class="google-reviews-panel">
+                <div class="google-header">
+                    <div>
+                        <h4><i class="fab fa-google" style="color: #4285f4;"></i> Google Profile</h4>
+                        <div class="rating-stars">
+                            5.0 <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <a href="https://www.google.com/search?q=GraphicsCut.Media+Reviews" target="_blank">View All</a>
+                </div>
+                
+                <div class="review-item">
+                    <div class="reviewer-info">Kaushal Bavadiya <span><i class="fas fa-check-circle"></i> Verified</span></div>
+                    <div class="review-text">"Outstanding video editing studio! The transitions are smooth, color grading is professional, and delivery is always on time."</div>
+                </div>
+                <div class="review-item">
+                    <div class="reviewer-info">Movie Hub <span><i class="fas fa-check-circle"></i> Verified</span></div>
+                    <div class="review-text">"Best graphic design and video editing services. They created amazing social media layouts and ads for our business growth."</div>
+                </div>
+            </div>
+
+            <div class="instagram-dashboard">
+                <div class="insta-header">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <h4>Studio Dashboard</h4>
+                        <p>@GraphicsCut.Media</p>
+                    </div>
+                </div>
+                
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <h5>Video Views</h5>
+                        <p>450K+</p>
+                        <span><i class="fas fa-arrow-up"></i> 24.3%</span>
+                    </div>
+                    <div class="dash-card">
+                        <h5>Total Reach</h5>
+                        <p>1.2M</p>
+                        <span><i class="fas fa-arrow-up"></i> 18.7%</span>
+                    </div>
+                    <div class="dash-card">
+                        <h5>Engagement</h5>
+                        <p>9.4%</p>
+                        <span><i class="fas fa-arrow-up"></i> 5.2%</span>
+                    </div>
+                    <div class="dash-card">
+                        <h5>Content Saved</h5>
+                        <p>15K+</p>
+                        <span><i class="fas fa-arrow-up"></i> 11.1%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GraphicsCut.Media. All Rights Reserved. Crafted for Editors & Designers.</p>
+        
+        <div class="visitor-counter-wrapper">
+            <span class="visitor-label"><i class="fas fa-users" style="color: var(--accent-neon);"></i> WEB VISITOR COUNTER:</span>
+            <span class="counter-digit-box" id="visitorCounter">000000</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. Mobile Menu Logic ---
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+
+            if(menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('open');
+                });
+
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('open');
+                    });
+                });
+            }
+
+            // --- 2. Tab Navigation Logic ---
+            const buttons = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.services-content');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetCategory = button.getAttribute('data-target');
+
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    contents.forEach(content => content.classList.remove('active'));
+
+                    button.classList.add('active');
+                    const targetElement = document.getElementById(targetCategory);
+                    if(targetElement) {
+                        targetElement.classList.add('active');
+                    }
+                });
+            });
+
+            // --- 3. Auto Changing Background Slideshow (5 Premium Images) ---
+            const images = [
+                "https://images.unsplash.com/photo-1622737133809-d95047b9e673?q=80&w=1600&auto=format&fit=crop", 
+                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop", 
+                "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1600&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=1600&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=1600&auto=format&fit=crop"
+            ];
+
+            let currentIndex = 0;
+            const heroBgElement = document.getElementById('heroBg');
+            
+            if(heroBgElement && images.length > 0) {
+                heroBgElement.style.backgroundImage = `url('${images[currentIndex]}')`;
+
+                setInterval(() => {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    heroBgElement.style.backgroundImage = `url('${images[currentIndex]}')`;
+                }, 4000);
+            }
+
+            // --- 4. Live Visitor Counter Logic ---
+            const counterElement = document.getElementById('visitorCounter');
+            if (counterElement) {
+                let visits = localStorage.getItem('real_visitor_count');
+                if (!visits) {
+                    visits = Math.floor(Math.random() * 50) + 2050;
+                } else {
+                    visits = parseInt(visits) + 1;
+                }
+                localStorage.setItem('real_visitor_count', visits);
+                counterElement.innerText = String(visits).padStart(6, '0');
+            }
+
+            // --- 5. Contact Form Only Numbers Validation ---
+            const phoneInput = document.getElementById('clientPhone');
+            if(phoneInput){
+                phoneInput.addEventListener('input', function(e) {
+                    // Khali numbers j allow thase, baki badhu automatic delete thai jase typing vakhate
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+            }
+
+            // --- 6. Interactive Google Sheet Form Submission Logic ---
+            const projectForm = document.getElementById('projectForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const formStatus = document.getElementById('formStatus');
+
+            // CRITICAL: અહિયાં તમારી Google Apps Script Web App ની લિંક મૂકો
+            const googleSheetAppUrl = "https://script.google.com/macros/s/AKfycbybAidXXEnYJOiuIsk8N0rzeIMBG0ywEejUQVLcwvz6WKORsbepmCx1nEeiyiP6G_kk/exec"; 
+
+            if(projectForm) {
+                projectForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Loading State
+                    submitBtn.disabled = true;
+                    btnText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting details...';
+                    formStatus.className = 'form-message';
+                    formStatus.style.display = 'none';
+
+                    // Data Object
+                    const formData = {
+                        name: document.getElementById('clientName').value,
+                        phone: document.getElementById('clientPhone').value,
+                        service: document.getElementById('requiredService').value,
+                        budget: document.getElementById('projectBudget').value,
+                        message: document.getElementById('clientMessage').value
+                    };
+
+                    if(googleSheetAppUrl === "YOUR_GOOGLE_SCRIPT_WEB_APP_URL") {
+                        setTimeout(() => {
+                            submitBtn.disabled = false;
+                            btnText.innerHTML = '<i class="fas fa-paper-plane"></i> Submit & Book Project';
+                            formStatus.innerText = "Error: Please update the Google Script URL in the code.";
+                            formStatus.className = "form-message error";
+                        }, 1000);
+                        return;
+                    }
+
+                    // Send Data to Google Sheets
+                    fetch(googleSheetAppUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        cache: 'no-cache',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    })
+                    .then(() => {
+                        submitBtn.disabled = false;
+                        btnText.innerHTML = '<i class="fas fa-paper-plane"></i> Submit & Book Project';
+                        formStatus.innerText = "Thank you! Your project details have been recorded successfully. Naitik bhai will contact you soon!";
+                        formStatus.className = "form-message success";
+                        projectForm.reset();
+                    })
+                    .catch(error => {
+                        console.error('Error!', error);
+                        submitBtn.disabled = false;
+                        btnText.innerHTML = '<i class="fas fa-paper-plane"></i> Submit & Book Project';
+                        formStatus.innerText = "Something went wrong. Please try again or contact via WhatsApp.";
+                        formStatus.className = "form-message error";
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
